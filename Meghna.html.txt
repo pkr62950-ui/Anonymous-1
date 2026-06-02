@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Universe - Meghna ✨</title>
+    <style>
+        /* Core Structural Properties */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #a0d2eb;
+        }
+
+        /* Music Unlock Overlay styling */
+        #music-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(59, 139, 235, 0.98);
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: opacity 0.5s ease-out;
+        }
+
+        .overlay-content {
+            text-align: center;
+            color: white;
+        }
+
+        .music-icon {
+            font-size: 6rem;
+            display: inline-block;
+            animation: bounce 1.2s infinite alternate;
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-20px); }
+        }
+
+        .overlay-content p {
+            margin-top: 25px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        /* Flying Messenger Animation Canvas */
+        #flying-doraemon {
+            position: fixed;
+            width: 380px; 
+            height: auto;
+            z-index: 9999;
+            pointer-events: none;
+            display: none;
+        }
+
+        /* Global Page Section Layout */
+        .page-section {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.6s ease-in-out;
+            padding: 40px;
+        }
+
+        .active-page {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 1;
+        }
+
+        /* SECTION ONE DESKTOP OPTIMIZATION */
+        #section-one {
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('https://i.ibb.co/6RwQW3J9/IMG-6206.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .content-wrapper {
+            max-width: 850px; /* Keeps the text block beautifully compact and readable on ultra-wide screens */
+            width: 100%;
+            text-align: center;
+            margin-bottom: 20px;
+            animation: fadeInDisplay 1s ease-out;
+        }
+
+        @keyframes fadeInDisplay {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .main-title {
+            color: #fff;
+            font-size: 4rem; /* Prominent desktop sizing */
+            margin-bottom: 30px;
+            text-shadow: 0px 4px 15px rgba(0,0,0,0.8);
+            font-weight: 800;
+        }
+
+        .appreciation-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-left: 12px solid #ff4d4d;
+            border-radius: 24px;
+            padding: 45px;
+            font-size: 1.45rem; /* Clean, bold typography for big screens */
+            line-height: 1.9;
+            text-align: justify;
+            color: #111;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+        }
+
+        /* Desktop Positioning for Anywhere Door */
+        .door-container {
+            position: absolute;
+            bottom: 40px;
+            right: 60px;
+            text-align: center;
+            cursor: pointer;
+            z-index: 50;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .door-container:hover {
+            transform: scale(1.1) rotate(2deg);
+        }
+
+        .door-hint {
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 12px;
+            background: #ff4d4d;
+            padding: 8px 18px;
+            border-radius: 25px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+        }
+
+        .anywhere-door-btn {
+            width: 150px;
+            height: auto;
+            filter: drop-shadow(0px 10px 20px rgba(0,0,0,0.6));
+        }
+
+        /* SECTION TWO DESKTOP OPTIMIZATION */
+        #section-two {
+            background: linear-gradient(rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.15)), url('https://i.ibb.co/jPC17GMP/IMG-6209.jpg');
+            background-size: contain; /* Keeps Doraemon structurally pristine without stretching out */
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-color: #f7b7b1; 
+        }
+
+        .desktop-layout-hub {
+            position: relative;
+            width: 100%;
+            max-width: 1000px; /* Expands interaction window width beautifully */
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            margin: 0 auto;
+        }
+
+        /* Instruction Bubble Window */
+        .instruction-bubble {
+            width: 75%;
+            background: rgba(255, 255, 255, 0.96);
+            border: 4px solid #3b8beb;
+            padding: 20px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            margin-top: 20px;
+            backdrop-filter: blur(5px);
+        }
+
+        .instruction-bubble p {
+            font-size: 1.7rem;
+            font-weight: bold;
+            color: #111;
+        }
+
+        .instruction-bubble span {
+            font-size: 1.2rem;
+            color: #ff4d4d;
+            display: block;
+            margin-top: 6px;
+            font-weight: 600;
+        }
+
+        /* Desktop Grid overlay placed flawlessly around the mid-lower pocket canvas */
+        .pocket-interaction-overlay {
+            width: 85%;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(4px);
+            border: 3px dashed rgba(255,255,255,0.6);
+            border-radius: 24px;
+        }
+
+        .gadget-belt {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr); /* Clean 4-column balanced grid structure for horizontal widescreen display */
+            gap: 15px;
+        }
+
+        .gadget-node {
+            background: rgba(255, 255, 255, 0.95);
+            border: 3px solid #3b8beb;
+            color: #111;
+            padding: 18px 10px;
+            font-size: 1.2rem; /* Clean bold text for quick mouse selections */
+            font-weight: bold;
+            border-radius: 18px;
+            cursor: pointer;
+            box-shadow: 0 5px 0 #3b8beb;
+            transition: all 0.2s ease;
+        }
+
+        .gadget-node:hover {
+            transform: translateY(-4px);
+            background: #3b8beb;
+            color: #fff;
+            box-shadow: 0 5px 0 #111;
+        }
+
+        .special-node {
+            border-color: #ff4d4d;
+            box-shadow: 0 5px 0 #ff4d4d;
+        }
+        .special-node:hover {
+            background: #ff4d4d;
+            box-shadow: 0 5px 0 #111;
+        }
+
+        /* Pop-up Message Centered Cinematic Card Placement */
+        .message-popup {
+            display: none;
+            position: absolute;
+            top: 28%;
+            width: 70%;
+            background: white;
+            border: 6px solid #ffd700;
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+            z-index: 100;
+            animation: zoomUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes zoomUp {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .popup-inner {
+            text-align: center;
+        }
+
+        #dynamic-text {
+            font-size: 1.45rem; /* Highly cinematic, legible reading layout */
+            line-height: 1.8;
+            color: #222;
+            white-space: pre-line;
+            font-weight: 600;
+        }
+
+        .close-popup-btn {
+            display: block;
+            margin: 25px auto 0 auto;
+            background: #ff4d4d;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.15rem;
+            border-radius: 16px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 5px 0 #b32424;
+            transition: transform 0.2s;
+        }
+        
+        .close-popup-btn:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Audio Element for Continuous Music Track (Jaan Ho Meri) -->
+    <audio id="bg-track" loop>
+        <source src="https://files.catbox.moe/1s3z84.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Music Unlock Overlay to start audio on the first page -->
+    <div id="music-overlay" onclick="startAudioTrack()">
+        <div class="overlay-content">
+            <span class="music-icon">🎵</span>
+            <p>Click to enter Meghna's Magical World...</p>
+        </div>
+    </div>
+
+    <!-- Flying Doraemon Messenger Asset (Img 2 link) -->
+    <img src="https://i.ibb.co/yBmtMxbv/IMG-6211.png" id="flying-doraemon" alt="Flying Doraemon">
+
+    <!-- PAGE SECTION 1: THE WELCOME APPRECIATION -->
+    <div id="section-one" class="page-section active-page">
+        <div class="content-wrapper">
+            <h1 class="main-title">Hey Meghna! ✨</h1>
+            <div class="appreciation-card">
+                To the most beautiful, gorgeous, and endlessly cute girl in the entire universe—Meghna, you are an absolute wonder! 💖 Meghna kaisa hai? Sab theek? Tension bilkul nahi lena! There is something so profoundly admiring about the way you light up any space you walk into. But truly, nothing compares to the absolute magic of watching you <strong>dance and create amazing content</strong>! When you move, it feels like the whole world stops just to admire your grace. Every single step is pure fire, mixed with elegance and a rhythm that proves how deeply talented you are. Your creativity shines so brightly in your vlogs and content, capturing everyone's hearts effortlessly. You are a masterpiece in motion, a brilliant spark of pure joy, and we are all so incredibly proud of you! Never forget that! 🥰
+            </div>
+        </div>
+        
+        <!-- Anywhere Door Button Container (Img 3 link) -->
+        <div class="door-container" onclick="goToPocketPage()">
+            <p class="door-hint">Click the Anywhere Door to enter... 🚪</p>
+            <img src="https://i.ibb.co/xKDFPpfV/IMG-6212.png" class="anywhere-door-btn" alt="Anywhere Door">
+        </div>
+    </div>
+
+    <!-- PAGE SECTION 2: DORAEMON'S POCKET & REASSURANCES -->
+    <div id="section-two" class="page-section">
+        <div class="desktop-layout-hub">
+            
+            <!-- Contextual Tap Instruction Box over the Head -->
+            <div class="instruction-bubble">
+                <p>Hii Meghna! Sab kuch tension free! ✨</p>
+                <span>Just click the gadgets inside my pocket for your special surprises...</span>
+            </div>
+
+            <!-- Interactive Gadget Deck structured cleanly as a 4-Column Row for Desktop Viewports -->
+            <div class="pocket-interaction-overlay">
+                <div class="gadget-belt">
+                    <button class="gadget-node" onclick="triggerMessage('insecure')">🪵 Insecure?</button>
+                    <button class="gadget-node" onclick="triggerMessage('afraid')">🚪 Afraid?</button>
+                    <button class="gadget-node" onclick="triggerMessage('lonely')">☁️ Lonely?</button>
+                    <button class="gadget-node" onclick="triggerMessage('sad')">🩹 Sad?</button>
+                    <button class="gadget-node" onclick="triggerMessage('nobodyLoves')">❤️ Unloved?</button>
+                    <button class="gadget-node" onclick="triggerMessage('assurance')">🔍 Doubts?</button>
+                    <button class="gadget-node" onclick="wrongDayMessage()">⏳ Messy Day?</button>
+                    <button class="gadget-node special-node" onclick="triggerMessage('danceBlock')">💃 Art/Talent</button>
+                </div>
+            </div>
+
+            <!-- Dynamic Pop-up Container for Revealed Messages -->
+            <div id="message-display-box" class="message-popup">
+                <div class="popup-inner">
+                    <p id="dynamic-text">Select a gadget from the pocket to read your message...</p>
+                    <button class="close-popup-btn" onclick="hideMessageCard()">Okay, I feel better! x</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const comfortMessages = {
+            insecure: "💝 Anywhere Door Reassurance!\n\nMeghna, focus copy mirror pe look at yourself! You are so stunningly beautiful and talented. Jab mind me fake thoughts aaye, remember Taylor's words:\n\n✨ 'I can't step on the track, and I know you're rare.' ✨\n\nYour dance clips and content are purely magical. Kisi se compare nahi karna self ko, okay? You are completely elite!",
+            afraid: "🦁 Momotaro Dango Courage Card!\n\nHey, darna kis baat ka? Thick clouds filter automatically path clean ho jayega! Trust your core capability. Whenever you feel scared, scream this lyric inside your head:\n\n✨ 'You've got a reason to be afraid, but you're brave enough to run anyway!' ✨\n\nHam sab khade hain na support line pe! Cool down and shine bright.",
+            lonely: "🤝 Take My Bamboo-Copter!\n\nAkeli ho? Arre casual break loge toh feed checking system lines directly link strictly to me! You are never on your own, Meghna.\n\n✨ 'You are standard bright, but you don't have to walk this long road alone.' ✨\n\nJust remember someone is constantly holding you high with extreme pride and care.",
+            sad: "🥞 Emergency Memory Bread Slice!\n\nSadness is just data reset cycle processing! Take deep breaths. Apni dynamic content edits check karo, you bring smiles to thousands. Think about Taylor's perspective:\n\n✨ 'Everything will be alright if we just keep dancing like we're 22!' ✨\n\nLet the bad day pass out, mood clear track fast lane running starting soon!",
+            nobodyLoves: "👑 Reality Checker Konjac!\n\nYeh overthinking machine band karo please! Meghna you are wildly, intensely, deeply loved by your close team and everyone who sees your lovely vibe.\n\n✨ 'I will swear to be over-dramatic and true to you... You're the one I love.' ✨\n\nYour presence makes our whole ecosystem incredibly happy!",
+            assurance: "🔍 Time Cloth Authentication System!\n\nEverything you do has massive value! Content design setup clear, choreo expressions on fire! Trust the process blindly:\n\n✨ 'Baby, we're the kings and queens, you are the icon maker!' ✨\n\nEveryone is screaming loud with absolute pride watching you level up everyday.",
+            wrong: "⏳ Time Machine Time Reset!\n\nKuch directly streamline nahi chal raha? Things crashing? Relax, loop shift update process complete hone do! Bad phases are temporary bugs.\n\n✨ 'The trends change, the rumors fly, but the screen stars will survive!' ✨\n\nYou're going to win this patch update smoothly. Just hold tight!",
+            danceBlock: "💃 Legendary Content Dynamo Badge!\n\nHey! Doubt your art? Just remember how perfectly you put your heart into your dance and content creations! That special spark belongs purely to you. To speak in Swiftie style:\n\n✨ 'Shake it off, shake the doubts off!' ✨\n\nYou are built to create, inspire, and conquer the stage. Keep moving, Meghna!"
+        };
+
+        function startAudioTrack() {
+            const musicTrack = document.getElementById('bg-track');
+            musicTrack.play().then(() => {
+                const overlay = document.getElementById('music-overlay');
+                overlay.style.opacity = '0';
+                setTimeout(() => {
+                    overlay.style.display = 'none';
+                }, 500);
+            }).catch((err) => {
+                console.log("Audio play gesture pending: ", err);
+            });
+        }
+
+        function runFlyingAnimation(callback) {
+            const flyer = document.getElementById('flying-doraemon');
+            flyer.style.display = "block";
+            flyer.style.top = "110%";
+            flyer.style.left = "-80px";
+            flyer.style.transition = "none";
+            void flyer.offsetWidth; 
+            flyer.style.transition = "all 0.9s cubic-bezier(0.25, 1, 0.5, 1)";
+            flyer.style.top = "-40%";
+            flyer.style.left = "110%";
+            
+            setTimeout(() => {
+                if(callback) callback();
+            }, 450);
+
+            setTimeout(() => {
+                flyer.style.display = "none";
+            }, 900);
+        }
+
+        function goToPocketPage() {
+            runFlyingAnimation(() => {
+                document.getElementById('section-one').classList.remove('active-page');
+                document.getElementById('section-two').classList.add('active-page');
+            });
+        }
+
+        function triggerMessage(key) {
+            const displayCard = document.getElementById('message-display-box');
+            const displayTextArea = document.getElementById('dynamic-text');
+            runFlyingAnimation(() => {
+                displayTextArea.innerText = comfortMessages[key];
+                displayCard.style.display = "block";
+            });
+        }
+
+        function wrongDayMessage() {
+            triggerMessage('wrong');
+        }
+
+        function hideMessageCard() {
+            document.getElementById('message-display-box').style.display = "none";
+        }
+    </script>
+</body>
+</html>
